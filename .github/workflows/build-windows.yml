@@ -1,0 +1,35 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:   # permet de déclencher manuellement depuis l'interface GitHub
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: 📥 Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: 🐍 Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 📦 Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: 🏗️  Compiler l'exécutable Windows
+        run: pyinstaller --onefile --windowed --name "FusionPDF" fusion_pdf.py
+
+      - name: 📤 Publier l'exécutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: FusionPDF-Windows
+          path: dist/FusionPDF.exe
+          retention-days: 30

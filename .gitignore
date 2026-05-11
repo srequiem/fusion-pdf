@@ -1,0 +1,16 @@
+# Environnements Python
+venv/
+__pycache__/
+*.pyc
+
+# Fichiers PyInstaller
+build/
+dist/
+*.spec
+
+# Mac
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/
